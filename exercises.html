@@ -1,0 +1,2782 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>German Alphabet Exercises</title>
+    <style>
+
+/* =====================================
+   1. GENERAL STYLES
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background: linear-gradient(135deg, #e99189, #00f2fe);
+    min-height: 100vh;
+    margin: 0;
+}
+
+
+/* Make sure hidden sections stay hidden */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   2. PAGE HEADER
+===================================== */
+
+.exercise-header {
+    background-color:none;
+    color: #333;
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 25px;
+}
+
+.exercise-header h1 {
+    font-size: 30px;
+    margin: 5px 0 10px;
+}
+
+.exercise-header p {
+    font-size: 16px;
+    margin: 0;
+}
+
+
+/* =====================================
+   3. MAIN CONTAINER
+===================================== */
+
+.exercise-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 25px auto;
+    min-height: 400px;
+}
+
+
+/* =====================================
+   4. PART SELECTION AREA
+===================================== */
+
+#part-selection {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+#part-selection h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-top: 0;
+}
+
+#part-selection > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   5. EXERCISE PART CARDS
+===================================== */
+
+.part-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 18px;
+    margin-bottom: 15px;
+
+    background-color: #f9f9f9;
+    border: 2px solid #ddd;
+    border-radius: 9px;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+/* Radio button */
+
+.part-card input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #d66b80;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Part information */
+
+.part-information {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 5px;
+}
+
+.part-information strong {
+    font-size: 17px;
+    color: #333;
+}
+
+.part-information small {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Part results */
+
+.part-result {
+    font-size: 13px;
+    font-weight: bold;
+    color: #777;
+    text-align: right;
+}
+
+/* Selected part */
+
+.part-card:has(input:checked) {
+    border-color: #e07979;
+    background-color: #fff0f2;
+}
+
+/* Hover effect */
+
+.part-card:hover {
+    border-color: #e07979;
+    background-color: #fff7f8;
+}
+
+
+/* =====================================
+   6. START BUTTON
+===================================== */
+
+.start-container {
+    text-align: center;
+    margin-top: 25px;
+}
+
+#start-button {
+    background-color: #e07979;
+    color: white;
+    border: none;
+    border-radius: 7px;
+
+    padding: 13px 35px;
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#start-button:hover {
+    background-color: #c06060;
+}
+
+#selection-message {
+    color: #c06060;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   7. EXERCISE AREA
+===================================== */
+
+#exercise-area {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.exercise-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.exercise-heading h2 {
+    font-size: 24px;
+    color: #333;
+}
+
+.exercise-heading p {
+    color: #666;
+}
+
+
+/* =====================================
+   8. QUESTION PROGRESS
+===================================== */
+
+.question-progress {
+    background-color: #f7f5fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.progress-information {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.progress-information p {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+}
+
+#progress-bar {
+    width: 100%;
+    height: 13px;
+    margin-top: 12px;
+    accent-color: #e07979;
+}
+
+
+/* =====================================
+   9. QUESTION CARD
+===================================== */
+
+.question-card {
+    background-color: #fff;
+    border: 2px solid #e8dada;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.question-type {
+    display: inline-block;
+    background-color: #fcebed;
+    color: #b64e64;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.question-card h3 {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 20px 0;
+    color: #333;
+}
+
+
+/* =====================================
+   10. MULTIPLE CHOICE QUESTIONS
+===================================== */
+
+.question-card fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.question-card legend {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.question-card fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px;
+    margin-bottom: 10px;
+
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.question-card fieldset label:hover {
+    background-color: #fff0f2;
+    border-color: #e07979;
+}
+
+.question-card input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #e07979;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+
+/* =====================================
+   11. WRITING QUESTIONS
+===================================== */
+
+.question-card input[type="text"] {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+
+    padding: 13px;
+    margin-top: 12px;
+
+    font-size: 17px;
+    color: #333;
+
+    border: 2px solid #ddd;
+    border-radius: 7px;
+
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.question-card input[type="text"]:focus {
+    border-color: #e07979;
+}
+
+.question-card > label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   12. ANSWER FEEDBACK
+===================================== */
+
+.answer-feedback {
+    margin-top: 18px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* JavaScript can add these classes */
+
+.answer-feedback.correct {
+    color: #176b3a;
+    background-color: #e6f5eb;
+    border: 1px solid #9bd5ad;
+}
+
+.answer-feedback.incorrect {
+    color: #b42332;
+    background-color: #fff0f0;
+    border: 1px solid #edb1b1;
+}
+
+
+/* =====================================
+   13. QUESTION BUTTONS
+===================================== */
+
+.question-buttons,
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.question-buttons button,
+.result-buttons button,
+#restart-quiz {
+    border: none;
+    border-radius: 7px;
+
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: bold;
+
+    color: white;
+    background-color: #e07979;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.question-buttons button:hover,
+.result-buttons button:hover,
+#restart-quiz:hover {
+    background-color: #c06060;
+}
+
+#back-to-parts {
+    background-color: #777;
+}
+
+#back-to-parts:hover {
+    background-color: #555;
+}
+
+
+/* =====================================
+   14. PART RESULTS
+===================================== */
+
+#part-results {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+#part-results h2 {
+    color: #333;
+    font-size: 25px;
+}
+
+#part-score {
+    color: #d65f75;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#correct-answers {
+    font-weight: bold;
+}
+
+
+/* =====================================
+   15. ANSWER REVIEW
+===================================== */
+
+.answer-review {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.answer-review h3 {
+    border-bottom: 2px solid #e8dada;
+    padding-bottom: 10px;
+}
+
+/* Review items created by JavaScript */
+
+.review-item {
+    padding: 13px;
+    margin-bottom: 10px;
+    background-color: #f8f8f8;
+    border-radius: 7px;
+    border-left: 4px solid #999;
+}
+
+.review-item.correct {
+    border-left-color: #36a269;
+    background-color: #edf8f1;
+}
+
+.review-item.incorrect {
+    border-left-color: #d9534f;
+    background-color: #fff1f1;
+}
+
+.review-item p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   17. TABLET RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 900px) {
+
+    .exercise-container {
+        width: 95%;
+    }
+
+    .exercise-header h1 {
+        font-size: 26px;
+    }
+
+}
+
+
+/* =====================================
+   18. MOBILE RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    .exercise-header {
+        padding: 20px 12px;
+    }
+
+    .exercise-header h1 {
+        font-size: 21px;
+    }
+
+    .exercise-header p {
+        font-size: 14px;
+    }
+
+    .exercise-container {
+        width: 95%;
+        margin: 15px auto;
+    }
+
+    #part-selection,
+    #exercise-area,
+    #part-results {
+        padding: 15px;
+    }
+
+    .part-card {
+        padding: 12px;
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .part-information strong {
+        font-size: 15px;
+    }
+
+    .part-information small {
+        font-size: 12px;
+    }
+
+    .part-result {
+        width: 100%;
+        text-align: left;
+        padding-left: 30px;
+    }
+
+    .question-card {
+        padding: 15px;
+    }
+
+    .question-card h3 {
+        font-size: 17px;
+    }
+
+    .progress-information p {
+        font-size: 12px;
+    }
+
+    .question-buttons button,
+    .result-buttons button {
+        width: 100%;
+    }
+
+}
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+    <!-- =================================
+         PAGE HEADER
+    ================================== -->
+
+    <header class="exercise-header">
+
+        <h1>German Alphabet Exercises</h1>
+
+        <p>
+            Practise German letters, pronunciation and special characters.
+            Choose an exercise part and test your knowledge!
+        </p>
+
+    </header>
+
+
+    <main class="exercise-container">
+
+
+        <!-- =================================
+             PART SELECTION
+        ================================== -->
+
+        <section id="part-selection">
+
+            <h2>Choose Your Exercise</h2>
+
+            <p>Select one part to begin your practice.</p>
+
+
+            <!-- PART 1 -->
+
+            <label class="part-card">
+
+                <input type="radio"
+                    name="selected-part"
+                    value="1">
+
+                <span class="part-information">
+
+                    <strong>Part 1: Letter Recognition</strong>
+
+                    <small>
+                        Uppercase, lowercase and alphabetical order.
+                    </small>
+
+                </span>
+
+                <span class="part-result" id="part-1-result">
+                    Not completed
+                </span>
+
+            </label>
+
+
+            <!-- PART 2 -->
+
+            <label class="part-card">
+
+                <input type="radio"
+                    name="selected-part"
+                    value="2">
+
+                <span class="part-information">
+
+                    <strong>Part 2: Letter Names and Sounds</strong>
+
+                    <small>
+                        German letter names and pronunciation guides.
+                    </small>
+
+                </span>
+
+                <span class="part-result" id="part-2-result">
+                    Not completed
+                </span>
+
+            </label>
+
+
+            <!-- PART 3 -->
+
+            <label class="part-card">
+
+                <input type="radio"
+                    name="selected-part"
+                    value="3">
+
+                <span class="part-information">
+
+                    <strong>Part 3: Writing Practice</strong>
+
+                    <small>
+                        Write German letters and pronunciation guides.
+                    </small>
+
+                </span>
+
+                <span class="part-result" id="part-3-result">
+                    Not completed
+                </span>
+
+            </label>
+
+
+            <!-- PART 4 -->
+
+            <label class="part-card">
+
+                <input type="radio"
+                    name="selected-part"
+                    value="4">
+
+                <span class="part-information">
+
+                    <strong>Part 4: Special German Letters</strong>
+
+                    <small>
+                        Practise Ä, Ö, Ü and ß.
+                    </small>
+
+                </span>
+
+                <span class="part-result" id="part-4-result">
+                    Not completed
+                </span>
+
+            </label>
+
+
+            <!-- START BUTTON -->
+
+            <div class="start-container">
+
+                <button type="button" id="start-button">
+                    Start Exercise
+                </button>
+
+                <p id="selection-message" aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             EXERCISE AREA
+        ================================== -->
+
+        <section id="exercise-area" hidden>
+
+            <div class="exercise-heading">
+
+                <h2 id="selected-part-title">
+                    Part 1
+                </h2>
+
+                <p id="part-description"></p>
+
+            </div>
+
+
+            <!-- QUESTION PROGRESS -->
+
+            <section class="question-progress">
+
+                <div class="progress-information">
+
+                    <p>
+                        Question:
+                        <span id="current-question">1</span> of 5
+                    </p>
+
+                    <p>
+                        Answered:
+                        <span id="answered-count">0</span>
+                    </p>
+
+                    <p>
+                        Remaining:
+                        <span id="remaining-count">5</span>
+                    </p>
+
+                </div>
+
+                <progress
+                    id="progress-bar"
+                    value="0"
+                    max="5">
+                </progress>
+
+            </section>
+
+
+
+            <!-- =================================
+                 PART 1: LETTER RECOGNITION
+            ================================== -->
+
+            <div class="part-questions"
+                id="part-1-questions"
+                data-part="1"
+                hidden>
+
+
+                <!-- QUESTION 1 -->
+
+                <article class="question-card"
+                    data-question="1"
+                    data-type="choice"
+                    data-correct="A"
+                    data-answer-text="a"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 1 of 5 – Multiple Choice
+                    </p>
+
+                    <h3>Which is the correct lowercase form of A?</h3>
+
+                    <fieldset>
+
+                        <legend>Select one answer.</legend>
+
+                        <label>
+                            <input type="radio" name="p1q1" value="A">
+                            A. a
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q1" value="B">
+                            B. b
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q1" value="C">
+                            C. d
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q1" value="D">
+                            D. e
+                        </label>
+
+                    </fieldset>
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 2 -->
+
+                <article class="question-card"
+                    data-question="2"
+                    data-type="choice"
+                    data-correct="B"
+                    data-answer-text="N"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 2 of 5 – Multiple Choice
+                    </p>
+
+                    <h3>What is the uppercase form of n?</h3>
+
+                    <fieldset>
+
+                        <legend>Select one answer.</legend>
+
+                        <label>
+                            <input type="radio" name="p1q2" value="A">
+                            A. M
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q2" value="B">
+                            B. N
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q2" value="C">
+                            C. H
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q2" value="D">
+                            D. W
+                        </label>
+
+                    </fieldset>
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 3 -->
+
+                <article class="question-card"
+                    data-question="3"
+                    data-type="choice"
+                    data-correct="C"
+                    data-answer-text="N"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 3 of 5 – Multiple Choice
+                    </p>
+
+                    <h3>Which letter comes immediately after M?</h3>
+
+                    <fieldset>
+
+                        <legend>Select one answer.</legend>
+
+                        <label>
+                            <input type="radio" name="p1q3" value="A">
+                            A. L
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q3" value="B">
+                            B. O
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q3" value="C">
+                            C. N
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q3" value="D">
+                            D. P
+                        </label>
+
+                    </fieldset>
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 4 -->
+
+                <article class="question-card"
+                    data-question="4"
+                    data-type="choice"
+                    data-correct="C"
+                    data-answer-text="S"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 4 of 5 – Multiple Choice
+                    </p>
+
+                    <h3>Which letter comes immediately before T?</h3>
+
+                    <fieldset>
+
+                        <legend>Select one answer.</legend>
+
+                        <label>
+                            <input type="radio" name="p1q4" value="A">
+                            A. R
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q4" value="B">
+                            B. U
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q4" value="C">
+                            C. S
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q4" value="D">
+                            D. V
+                        </label>
+
+                    </fieldset>
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 5 -->
+
+                <article class="question-card"
+                    data-question="5"
+                    data-type="choice"
+                    data-correct="A"
+                    data-answer-text="Gg"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 5 of 5 – Multiple Choice
+                    </p>
+
+                    <h3>Which is the correct uppercase and lowercase pair for G?</h3>
+
+                    <fieldset>
+
+                        <legend>Select one answer.</legend>
+
+                        <label>
+                            <input type="radio" name="p1q5" value="A">
+                            A. Gg
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q5" value="B">
+                            B. Cc
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q5" value="C">
+                            C. Qq
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p1q5" value="D">
+                            D. Jj
+                        </label>
+
+                    </fieldset>
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+            </div>
+
+
+
+            <!-- =================================
+                 PART 2: LETTER NAMES AND SOUNDS
+            ================================== -->
+
+            <div class="part-questions"
+                id="part-2-questions"
+                data-part="2"
+                hidden>
+
+
+                <!-- QUESTION 1 -->
+
+                <article class="question-card"
+                    data-question="1"
+                    data-type="choice"
+                    data-correct="B"
+                    data-answer-text="beh"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 1 of 5 – Multiple Choice
+                    </p>
+
+                    <h3>What is the pronunciation guide for Bb?</h3>
+
+                    <fieldset>
+
+                        <legend>Select one answer.</legend>
+
+                        <label>
+                            <input type="radio" name="p2q1" value="A">
+                            A. ah
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q1" value="B">
+                            B. beh
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q1" value="C">
+                            C. tseh
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q1" value="D">
+                            D. deh
+                        </label>
+
+                    </fieldset>
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 2 -->
+
+                <article class="question-card"
+                    data-question="2"
+                    data-type="choice"
+                    data-correct="A"
+                    data-answer-text="tseh"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 2 of 5 – Multiple Choice
+                    </p>
+
+                    <h3>What is the pronunciation guide for Cc?</h3>
+
+                    <fieldset>
+
+                        <legend>Select one answer.</legend>
+
+                        <label>
+                            <input type="radio" name="p2q2" value="A">
+                            A. tseh
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q2" value="B">
+                            B. kah
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q2" value="C">
+                            C. geh
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q2" value="D">
+                            D. eff
+                        </label>
+
+                    </fieldset>
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 3 -->
+
+                <article class="question-card"
+                    data-question="3"
+                    data-type="choice"
+                    data-correct="C"
+                    data-answer-text="fau"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 3 of 5 – Multiple Choice
+                    </p>
+
+                    <h3>Which sound guide belongs to Vv?</h3>
+
+                    <fieldset>
+
+                        <legend>Select one answer.</legend>
+
+                        <label>
+                            <input type="radio" name="p2q3" value="A">
+                            A. veh
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q3" value="B">
+                            B. eff
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q3" value="C">
+                            C. fau
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q3" value="D">
+                            D. yot
+                        </label>
+
+                    </fieldset>
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 4 -->
+
+                <article class="question-card"
+                    data-question="4"
+                    data-type="choice"
+                    data-correct="B"
+                    data-answer-text="veh"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 4 of 5 – Multiple Choice
+                    </p>
+
+                    <h3>Which sound guide belongs to Ww?</h3>
+
+                    <fieldset>
+
+                        <legend>Select one answer.</legend>
+
+                        <label>
+                            <input type="radio" name="p2q4" value="A">
+                            A. fau
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q4" value="B">
+                            B. veh
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q4" value="C">
+                            C. ess
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q4" value="D">
+                            D. ah
+                        </label>
+
+                    </fieldset>
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 5 -->
+
+                <article class="question-card"
+                    data-question="5"
+                    data-type="choice"
+                    data-correct="D"
+                    data-answer-text="yot"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 5 of 5 – Multiple Choice
+                    </p>
+
+                    <h3>Which sound guide belongs to Jj?</h3>
+
+                    <fieldset>
+
+                        <legend>Select one answer.</legend>
+
+                        <label>
+                            <input type="radio" name="p2q5" value="A">
+                            A. ess
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q5" value="B">
+                            B. geh
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q5" value="C">
+                            C. tseh
+                        </label>
+
+                        <label>
+                            <input type="radio" name="p2q5" value="D">
+                            D. yot
+                        </label>
+
+                    </fieldset>
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+            </div>
+
+
+
+            <!-- =================================
+                 PART 3: WRITING PRACTICE
+            ================================== -->
+
+            <div class="part-questions"
+                id="part-3-questions"
+                data-part="3"
+                hidden>
+
+
+                <!-- QUESTION 1 -->
+
+                <article class="question-card"
+                    data-question="1"
+                    data-type="writing"
+                    data-answer="h"
+                    data-case-sensitive="true"
+                    data-answer-text="h"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 1 of 5 – Writing
+                    </p>
+
+                    <h3>Write the lowercase form of H.</h3>
+
+                    <label for="p3q1">Your answer:</label>
+
+                    <input type="text"
+                        id="p3q1"
+                        autocomplete="off">
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 2 -->
+
+                <article class="question-card"
+                    data-question="2"
+                    data-type="writing"
+                    data-answer="Q"
+                    data-case-sensitive="true"
+                    data-answer-text="Q"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 2 of 5 – Writing
+                    </p>
+
+                    <h3>Write the uppercase form of q.</h3>
+
+                    <label for="p3q2">Your answer:</label>
+
+                    <input type="text"
+                        id="p3q2"
+                        autocomplete="off">
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 3 -->
+
+                <article class="question-card"
+                    data-question="3"
+                    data-type="writing"
+                    data-answer="err"
+                    data-answer-text="err"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 3 of 5 – Writing
+                    </p>
+
+                    <h3>Write the pronunciation guide for Rr.</h3>
+
+                    <label for="p3q3">Your answer:</label>
+
+                    <input type="text"
+                        id="p3q3"
+                        autocomplete="off">
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 4 -->
+
+                <article class="question-card"
+                    data-question="4"
+                    data-type="writing"
+                    data-answer="tsett"
+                    data-answer-text="tsett"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 4 of 5 – Writing
+                    </p>
+
+                    <h3>Write the pronunciation guide for Zz.</h3>
+
+                    <label for="p3q4">Your answer:</label>
+
+                    <input type="text"
+                        id="p3q4"
+                        autocomplete="off">
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 5 -->
+
+                <article class="question-card"
+                    data-question="5"
+                    data-type="writing"
+                    data-answer="C"
+                    data-case-sensitive="true"
+                    data-answer-text="C"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 5 of 5 – Writing
+                    </p>
+
+                    <h3>Which letter comes immediately before D?</h3>
+
+                    <label for="p3q5">Your answer:</label>
+
+                    <input type="text"
+                        id="p3q5"
+                        autocomplete="off">
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+            </div>
+
+
+
+            <!-- =================================
+                 PART 4: SPECIAL GERMAN LETTERS
+            ================================== -->
+
+            <div class="part-questions"
+                id="part-4-questions"
+                data-part="4"
+                hidden>
+
+
+                <!-- QUESTION 1 -->
+
+                <article class="question-card"
+                    data-question="1"
+                    data-type="writing"
+                    data-answer="ö"
+                    data-answer-text="ö"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 1 of 5 – Writing
+                    </p>
+
+                    <h3>
+                        Write the lowercase special German letter
+                        in the word "schön".
+                    </h3>
+
+                    <label for="p4q1">Your answer:</label>
+
+                    <input type="text"
+                        id="p4q1"
+                        autocomplete="off">
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 2 -->
+
+                <article class="question-card"
+                    data-question="2"
+                    data-type="writing"
+                    data-answer="ä"
+                    data-answer-text="ä"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 2 of 5 – Writing
+                    </p>
+
+                    <h3>
+                        Write the lowercase special German letter
+                        in the word "Mädchen".
+                    </h3>
+
+                    <label for="p4q2">Your answer:</label>
+
+                    <input type="text"
+                        id="p4q2"
+                        autocomplete="off">
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 3 -->
+
+                <article class="question-card"
+                    data-question="3"
+                    data-type="writing"
+                    data-answer="ü"
+                    data-answer-text="ü"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 3 of 5 – Writing
+                    </p>
+
+                    <h3>
+                        Write the lowercase special German letter
+                        in the word "früh".
+                    </h3>
+
+                    <label for="p4q3">Your answer:</label>
+
+                    <input type="text"
+                        id="p4q3"
+                        autocomplete="off">
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 4 -->
+
+                <article class="question-card"
+                    data-question="4"
+                    data-type="writing"
+                    data-answer="ß"
+                    data-answer-text="ß"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 4 of 5 – Writing
+                    </p>
+
+                    <h3>Write the German special character called Eszett.</h3>
+
+                    <label for="p4q4">Your answer:</label>
+
+                    <input type="text"
+                        id="p4q4"
+                        autocomplete="off">
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+
+
+                <!-- QUESTION 5 -->
+
+                <article class="question-card"
+                    data-question="5"
+                    data-type="writing"
+                    data-answer="Öö"
+                    data-case-sensitive="true"
+                    data-answer-text="Öö"
+                    hidden>
+
+                    <p class="question-type">
+                        Question 5 of 5 – Writing
+                    </p>
+
+                    <h3>
+                        Write the uppercase and lowercase pair for Ö.
+                    </h3>
+
+                    <label for="p4q5">Your answer:</label>
+
+                    <input type="text"
+                        id="p4q5"
+                        autocomplete="off">
+
+                    <p class="answer-feedback" aria-live="polite"></p>
+
+                </article>
+
+            </div>
+
+
+
+            <!-- =================================
+                 QUESTION BUTTONS
+            ================================== -->
+
+            <div class="question-buttons">
+
+                <button type="button" id="submit-answer">
+                    Submit Answer
+                </button>
+
+                <button type="button" id="next-question" hidden>
+                    Next Question
+                </button>
+
+                <button type="button" id="finish-part" hidden>
+                    Finish Part
+                </button>
+
+                <button type="button" id="back-to-parts">
+                    Back to Exercise Parts
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             PART RESULTS AND ANSWER REVIEW
+        ================================== -->
+
+        <section id="part-results" hidden>
+
+            <h2 id="result-heading">Part Results</h2>
+
+            <p>
+                Your result:
+                <strong>
+                    <span id="part-score">0</span>%
+                </strong>
+            </p>
+
+            <p>
+                Correct answers:
+                <span id="correct-answers">0</span> / 5
+            </p>
+
+
+            <!-- ANSWER REVIEW -->
+
+            <div class="answer-review">
+
+                <h3>Review Your Answers</h3>
+
+                <div id="review-list">
+
+                    <!-- JavaScript will add the five question results here -->
+
+                </div>
+
+            </div>
+
+
+            <div class="result-buttons">
+
+                <button type="button" id="repeat-part">
+                    Try This Part Again
+                </button>
+
+                <button type="button" id="choose-another-part">
+                    Choose Another Part
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+</body>
+<script>
+
+/* =========================================
+   GERMAN ALPHABET EXERCISES
+   QUIZ JAVASCRIPT
+========================================= */
+
+
+/* =========================================
+   FUNCTION 1: CREATE AND LOAD SAVED RESULTS
+========================================= */
+
+// The browser will use this name to save quiz progress.
+const STORAGE_KEY = "germanAlphabetQuizProgress";
+
+
+/* Create an empty result for each exercise part */
+
+function createEmptyProgress() {
+
+    return {
+        completed: Array(5).fill(false),
+
+        firstTryCorrect: Array(5).fill(null),
+
+        attempts: Array(5).fill(0),
+
+        firstAnswers: Array(5).fill(""),
+
+        latestAnswers: Array(5).fill("")
+    };
+
+}
+
+
+/* Load previously saved results */
+
+function loadProgress() {
+
+    let savedData = {};
+
+    try {
+
+        const storedData = localStorage.getItem(STORAGE_KEY);
+
+        if (storedData) {
+            savedData = JSON.parse(storedData);
+        }
+
+    } catch (error) {
+
+        console.warn("Could not load saved quiz progress.", error);
+
+    }
+
+    const progress = {};
+
+    for (let part = 1; part <= 4; part++) {
+
+        const savedPart = savedData[part] || {};
+        const emptyPart = createEmptyProgress();
+
+        progress[part] = {
+
+            completed: Array.from(
+                { length: 5 },
+                (_, i) => savedPart.completed?.[i] === true
+            ),
+
+            firstTryCorrect: Array.from(
+                { length: 5 },
+                (_, i) => {
+                    const value = savedPart.firstTryCorrect?.[i];
+
+                    return value === true || value === false
+                        ? value
+                        : null;
+                }
+            ),
+
+            attempts: Array.from(
+                { length: 5 },
+                (_, i) => Number(savedPart.attempts?.[i]) || 0
+            ),
+
+            firstAnswers: Array.from(
+                { length: 5 },
+                (_, i) => String(savedPart.firstAnswers?.[i] || "")
+            ),
+
+            latestAnswers: Array.from(
+                { length: 5 },
+                (_, i) => String(savedPart.latestAnswers?.[i] || "")
+            )
+
+        };
+
+    }
+
+    return progress;
+
+}
+
+
+/* Save results in the browser */
+
+let quizProgress = loadProgress();
+
+
+function saveProgress() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(quizProgress)
+        );
+
+    } catch (error) {
+
+        console.warn("Could not save quiz progress.", error);
+
+    }
+
+}
+
+
+/* =========================================
+   FUNCTION 2: SELECT HTML ELEMENTS
+========================================= */
+
+const partSelection =
+    document.getElementById("part-selection");
+
+const exerciseArea =
+    document.getElementById("exercise-area");
+
+const partResults =
+    document.getElementById("part-results");
+
+const startButton =
+    document.getElementById("start-button");
+
+const submitButton =
+    document.getElementById("submit-answer");
+
+const nextButton =
+    document.getElementById("next-question");
+
+const finishButton =
+    document.getElementById("finish-part");
+
+const backButton =
+    document.getElementById("back-to-parts");
+
+const repeatButton =
+    document.getElementById("repeat-part");
+
+const chooseAnotherButton =
+    document.getElementById("choose-another-part");
+
+const currentQuestionDisplay =
+    document.getElementById("current-question");
+
+const answeredDisplay =
+    document.getElementById("answered-count");
+
+const remainingDisplay =
+    document.getElementById("remaining-count");
+
+const progressBar =
+    document.getElementById("progress-bar");
+
+
+/* =========================================
+   FUNCTION 3: QUIZ VARIABLES
+========================================= */
+
+// Currently selected exercise part
+
+let currentPart = null;
+
+// Current question number (0 to 4)
+
+let currentQuestionIndex = 0;
+
+// The currently displayed question
+
+let currentQuestionCard = null;
+
+
+/* =========================================
+   FUNCTION 4: UPDATE PART RESULTS
+========================================= */
+
+// Display each part's percentage on the selection page.
+
+function updatePartResults() {
+
+    for (let part = 1; part <= 4; part++) {
+
+        const resultElement =
+            document.getElementById(`part-${part}-result`);
+
+        const progress = quizProgress[part];
+
+        const completedCount =
+            progress.completed.filter(Boolean).length;
+
+        const hasStarted =
+            progress.attempts.some(value => value > 0);
+
+        const partFinished = completedCount === 5;
+
+
+        if (partFinished) {
+
+            const firstTryScore =
+                progress.firstTryCorrect.filter(value => value === true).length;
+
+            const percentage =
+                (firstTryScore / 5) * 100;
+
+            resultElement.textContent =
+                `${percentage}% (${firstTryScore}/5 first try)`;
+
+        }
+
+        else if (hasStarted) {
+
+            resultElement.textContent =
+                `In progress: ${completedCount}/5`;
+
+        }
+
+        else {
+
+            resultElement.textContent = "Not started";
+
+        }
+
+    }
+
+}
+
+
+/* =========================================
+   FUNCTION 5: SELECT AND START A PART
+========================================= */
+
+startButton.addEventListener("click", function() {
+
+    // Find the selected radio button
+
+    const selectedPart =
+        document.querySelector('input[name="selected-part"]:checked');
+
+
+    // Check whether the learner selected a part
+
+    const selectionMessage =
+        document.getElementById("selection-message");
+
+    if (!selectedPart) {
+
+        selectionMessage.textContent =
+            "Please choose an exercise part first.";
+
+        return;
+
+    }
+
+    selectionMessage.textContent = "";
+
+    currentPart = Number(selectedPart.value);
+
+
+    // Hide the selection and results pages
+
+    partSelection.hidden = true;
+    partResults.hidden = true;
+
+    // Show the exercise page
+
+    exerciseArea.hidden = false;
+
+
+    // Display the selected part's information
+
+    const partTitles = {
+
+        1: "Part 1: Letter Recognition",
+
+        2: "Part 2: Letter Names and Sounds",
+
+        3: "Part 3: Writing Practice",
+
+        4: "Part 4: Special German Letters"
+
+    };
+
+    const partDescriptions = {
+
+        1: "Practise uppercase, lowercase and alphabetical order.",
+
+        2: "Practise German letter names and pronunciation guides.",
+
+        3: "Write German letters and pronunciation guides.",
+
+        4: "Practise Ä, Ö, Ü and ß."
+
+    };
+
+
+    document.getElementById("selected-part-title").textContent =
+        partTitles[currentPart];
+
+    document.getElementById("part-description").textContent =
+        partDescriptions[currentPart];
+
+
+    // Hide all four parts first
+
+    document.querySelectorAll(".part-questions").forEach(part => {
+
+        part.hidden = true;
+
+    });
+
+
+    // Show only the selected part
+
+    const selectedQuestions =
+        document.getElementById(`part-${currentPart}-questions`);
+
+    selectedQuestions.hidden = false;
+
+
+    // Find the first unanswered question
+
+    const firstUnanswered =
+        quizProgress[currentPart].completed.findIndex(
+            completed => completed === false
+        );
+
+
+    // If all five questions are completed, show results.
+
+    if (firstUnanswered === -1) {
+
+        showPartResults();
+
+        return;
+
+    }
+
+
+    currentQuestionIndex = firstUnanswered;
+
+    displayQuestion();
+
+});
+
+
+/* =========================================
+   FUNCTION 6: DISPLAY ONE QUESTION
+========================================= */
+
+function displayQuestion() {
+
+    const selectedQuestions =
+        document.getElementById(`part-${currentPart}-questions`);
+
+    const allQuestions =
+        selectedQuestions.querySelectorAll(".question-card");
+
+
+    // Hide all questions in the selected part
+
+    allQuestions.forEach(question => {
+
+        question.hidden = true;
+
+    });
+
+
+    // Get the current question
+
+    currentQuestionCard =
+        allQuestions[currentQuestionIndex];
+
+
+    if (!currentQuestionCard) {
+
+        showPartResults();
+
+        return;
+
+    }
+
+
+    // Display only this question
+
+    currentQuestionCard.hidden = false;
+
+
+    // Update question progress
+
+    currentQuestionDisplay.textContent =
+        currentQuestionIndex + 1;
+
+
+    updateProgress();
+
+
+    // Reset buttons
+
+    submitButton.hidden = false;
+
+    nextButton.hidden = true;
+
+    finishButton.hidden = true;
+
+
+    // Clear old feedback
+
+    const feedback =
+        currentQuestionCard.querySelector(".answer-feedback");
+
+    feedback.textContent = "";
+
+    feedback.className = "answer-feedback";
+
+
+}
+
+
+/* =========================================
+   FUNCTION 7: UPDATE PROGRESS
+========================================= */
+
+function updateProgress() {
+
+    const progress =
+        quizProgress[currentPart];
+
+
+    // Count completed questions
+
+    const answered =
+        progress.completed.filter(Boolean).length;
+
+
+    // Calculate remaining questions
+
+    const remaining = 5 - answered;
+
+
+    answeredDisplay.textContent = answered;
+
+    remainingDisplay.textContent = remaining;
+
+
+    // Update progress bar
+
+    progressBar.value = answered;
+
+}
+
+
+/* =========================================
+   FUNCTION 8: GET LEARNER'S ANSWER
+========================================= */
+
+function getUserAnswer() {
+
+    const questionType =
+        currentQuestionCard.dataset.type;
+
+
+    // Multiple-choice question
+
+    if (questionType === "choice") {
+
+        const selectedAnswer =
+            currentQuestionCard.querySelector(
+                'input[type="radio"]:checked'
+            );
+
+        return selectedAnswer ? selectedAnswer.value : "";
+
+    }
+
+
+    // Writing question
+
+    if (questionType === "writing") {
+
+        const textInput =
+            currentQuestionCard.querySelector(
+                'input[type="text"]'
+            );
+
+        return textInput.value.trim();
+
+    }
+
+
+    return "";
+
+}
+
+
+/* =========================================
+   FUNCTION 9: CHECK THE ANSWER
+========================================= */
+
+submitButton.addEventListener("click", function() {
+
+    const userAnswer = getUserAnswer();
+
+
+    // Do not allow an empty answer
+
+    const feedback =
+        currentQuestionCard.querySelector(".answer-feedback");
+
+    if (!userAnswer) {
+
+        feedback.textContent =
+            "Please select or write your answer.";
+
+        feedback.className =
+            "answer-feedback incorrect";
+
+        return;
+
+    }
+
+
+    // Get the correct answer
+
+    const questionType =
+        currentQuestionCard.dataset.type;
+
+    const correctAnswer =
+        questionType === "choice"
+            ? currentQuestionCard.dataset.correct
+            : currentQuestionCard.dataset.answer;
+
+
+    // Compare the answer
+
+    let isCorrect;
+
+
+    if (questionType === "choice") {
+
+        isCorrect = userAnswer === correctAnswer;
+
+    }
+
+    else {
+
+        const expectedAnswer =
+            correctAnswer.normalize("NFC");
+
+        const submittedAnswer =
+            userAnswer.normalize("NFC");
+
+        const caseSensitive =
+            currentQuestionCard.dataset.caseSensitive === "true";
+
+
+        if (caseSensitive) {
+
+            isCorrect =
+                submittedAnswer === expectedAnswer;
+
+        }
+
+        else {
+
+            isCorrect =
+                submittedAnswer.toLocaleLowerCase("de-DE") ===
+                expectedAnswer.toLocaleLowerCase("de-DE");
+
+        }
+
+    }
+
+
+    // Get the saved progress
+
+    const progress =
+        quizProgress[currentPart];
+
+    const questionIndex =
+        currentQuestionIndex;
+
+
+    // Record the first attempt only once
+
+    if (progress.attempts[questionIndex] === 0) {
+
+        progress.firstAnswers[questionIndex] =
+            userAnswer;
+
+        progress.firstTryCorrect[questionIndex] =
+            isCorrect;
+
+    }
+
+
+    // Record every attempt
+
+    progress.attempts[questionIndex]++;
+
+    progress.latestAnswers[questionIndex] =
+        userAnswer;
+
+
+    saveProgress();
+
+
+    /* =================================
+       IF THE ANSWER IS CORRECT
+    ================================= */
+
+    if (isCorrect) {
+
+        // Mark this question as completed
+
+        progress.completed[questionIndex] = true;
+
+        saveProgress();
+
+
+        // Show positive feedback
+
+        feedback.textContent =
+            "Right! Your answer is correct.";
+
+        feedback.className =
+            "answer-feedback correct";
+
+
+        // Prevent changing the completed answer
+
+        currentQuestionCard.querySelectorAll("input").forEach(input => {
+
+            input.disabled = true;
+
+        });
+
+
+        // Hide Submit Answer
+
+        submitButton.hidden = true;
+
+
+        // Show Next Question or Finish Part
+
+        if (questionIndex === 4) {
+
+            finishButton.hidden = false;
+
+        }
+
+        else {
+
+            nextButton.hidden = false;
+
+        }
+
+    }
+
+
+    /* =================================
+       IF THE ANSWER IS INCORRECT
+    ================================= */
+
+    else {
+
+        feedback.textContent =
+            "Try again! Check your answer and try once more.";
+
+        feedback.className =
+            "answer-feedback incorrect";
+
+
+        // Keep the Submit Answer button visible.
+        // The learner can correct the answer and try again.
+
+        submitButton.hidden = false;
+
+    }
+
+
+    // Update answered and remaining counts
+
+    updateProgress();
+
+    updatePartResults();
+
+});
+
+
+/* =========================================
+   FUNCTION 10: NEXT QUESTION
+========================================= */
+
+nextButton.addEventListener("click", function() {
+
+    currentQuestionIndex++;
+
+    displayQuestion();
+
+});
+
+
+/* =========================================
+   FUNCTION 11: FINISH PART
+========================================= */
+
+finishButton.addEventListener("click", function() {
+
+    showPartResults();
+
+});
+
+
+/* =========================================
+   FUNCTION 12: SHOW PART RESULTS
+========================================= */
+
+function showPartResults() {
+
+    exerciseArea.hidden = true;
+
+    partResults.hidden = false;
+
+
+    const progress =
+        quizProgress[currentPart];
+
+
+    // Count answers that were correct on first attempt
+
+    const correctCount =
+        progress.firstTryCorrect.filter(value => value === true).length;
+
+
+    // Calculate the percentage
+
+    const percentage =
+        (correctCount / 5) * 100;
+
+
+    // Display results
+
+    document.getElementById("result-heading").textContent =
+        `Part ${currentPart} - Results`;
+
+    document.getElementById("part-score").textContent =
+        percentage;
+
+    document.getElementById("correct-answers").textContent =
+        correctCount;
+
+
+    // Create a suggestion based on the result
+
+    let suggestion = "";
+
+    if (percentage === 100) {
+
+        suggestion =
+            "Excellent! You answered all five questions correctly on your first attempt. Continue to the next exercise part and practise more German letter sounds.";
+
+    }
+
+    else if (percentage >= 80) {
+
+        suggestion =
+            "Very good work! Review the questions you missed and continue practising the German alphabet.";
+
+    }
+
+    else if (percentage >= 60) {
+
+        suggestion =
+            "Good progress! Spend more time practising letter recognition and pronunciation guides, then try another part.";
+
+    }
+
+    else if (percentage >= 40) {
+
+        suggestion =
+            "Keep practising! Review the alphabet lessons and repeat this exercise to improve your result.";
+
+    }
+
+    else {
+
+        suggestion =
+            "Do not give up! Review the German alphabet carefully and repeat this exercise. Practice makes progress.";
+
+    }
+
+
+    // Add the suggestion to the results page
+
+    let suggestionElement =
+        document.getElementById("result-suggestion");
+
+    if (!suggestionElement) {
+
+        suggestionElement =
+            document.createElement("p");
+
+        suggestionElement.id = "result-suggestion";
+
+        document.getElementById("correct-answers")
+            .parentElement.insertAdjacentElement(
+                "afterend",
+                suggestionElement
+            );
+
+    }
+
+    suggestionElement.textContent = suggestion;
+
+
+    // Show the correct answers for all five questions
+
+    createAnswerReview();
+
+
+    // Update the percentage next to the selected part
+
+    updatePartResults();
+
+}
+
+
+/* =========================================
+   FUNCTION 13: CREATE ANSWER REVIEW
+========================================= */
+
+function createAnswerReview() {
+
+    const reviewList =
+        document.getElementById("review-list");
+
+
+    // Remove old review information
+
+    reviewList.replaceChildren();
+
+
+    const selectedQuestions =
+        document.getElementById(`part-${currentPart}-questions`);
+
+    const allQuestions =
+        selectedQuestions.querySelectorAll(".question-card");
+
+    const progress =
+        quizProgress[currentPart];
+
+
+    allQuestions.forEach((card, index) => {
+
+        // Create a review box
+
+        const reviewItem =
+            document.createElement("div");
+
+
+        const firstTryCorrect =
+            progress.firstTryCorrect[index] === true;
+
+
+        reviewItem.className =
+            firstTryCorrect
+                ? "review-item correct"
+                : "review-item incorrect";
+
+
+        // Question title
+
+        const questionTitle =
+            card.querySelector("h3").textContent.trim();
+
+
+        // First answer from learner
+
+        let firstAnswer =
+            progress.firstAnswers[index];
+
+
+        // Latest answer from learner
+
+        const latestAnswer =
+            progress.latestAnswers[index];
+
+
+        // Correct answer
+
+        let correctAnswer =
+            card.dataset.answerText ||
+            card.dataset.answer;
+
+
+        // Convert multiple-choice option value into its full text
+
+        if (card.dataset.type === "choice") {
+
+            const correctRadio =
+                card.querySelector(
+                    `input[type="radio"][value="${card.dataset.correct}"]`
+                );
+
+            if (correctRadio) {
+
+                correctAnswer =
+                    correctRadio.closest("label").textContent.trim();
+
+            }
+
+
+            const selectedRadio =
+                card.querySelector(
+                    `input[type="radio"][value="${firstAnswer}"]`
+                );
+
+            if (selectedRadio) {
+
+                firstAnswer =
+                    selectedRadio.closest("label").textContent.trim();
+
+            }
+
+        }
+
+
+        // Display the question
+
+        const title =
+            document.createElement("h4");
+
+        title.textContent =
+            `Question ${index + 1}: ${questionTitle}`;
+
+
+        // Display the learner's first answer
+
+        const learnerAnswer =
+            document.createElement("p");
+
+        learnerAnswer.textContent =
+            `Your first answer: ${firstAnswer}`;
+
+
+        // Display the correct answer
+
+        const correctText =
+            document.createElement("p");
+
+        correctText.textContent =
+            `Correct answer: ${correctAnswer}`;
+
+
+        // Display the result
+
+        const status =
+            document.createElement("p");
+
+        status.textContent =
+            firstTryCorrect
+                ? "Right on your first attempt!"
+                : "You needed another attempt. Review the correct answer.";
+
+
+        // Display latest answer when the learner needed a retry
+
+        reviewItem.appendChild(title);
+
+        reviewItem.appendChild(learnerAnswer);
+
+        reviewItem.appendChild(correctText);
+
+        reviewItem.appendChild(status);
+
+
+        if (progress.attempts[index] > 1) {
+
+            const retryInformation =
+                document.createElement("p");
+
+            retryInformation.textContent =
+                `Attempts: ${progress.attempts[index]}. Last answer: ${latestAnswer}`;
+
+            reviewItem.appendChild(retryInformation);
+
+        }
+
+
+        reviewList.appendChild(reviewItem);
+
+    });
+
+}
+
+
+/* =========================================
+   FUNCTION 14: BACK TO EXERCISE PARTS
+========================================= */
+
+backButton.addEventListener("click", function() {
+
+    exerciseArea.hidden = true;
+
+    partResults.hidden = true;
+
+    partSelection.hidden = false;
+
+    updatePartResults();
+
+});
+
+
+/* =========================================
+   FUNCTION 15: CHOOSE ANOTHER PART
+========================================= */
+
+chooseAnotherButton.addEventListener("click", function() {
+
+    partResults.hidden = true;
+
+    exerciseArea.hidden = true;
+
+    partSelection.hidden = false;
+
+    updatePartResults();
+
+});
+
+
+/* =========================================
+   FUNCTION 16: REPEAT THE SAME PART
+========================================= */
+
+repeatButton.addEventListener("click", function() {
+
+    // Reset only the selected part
+
+    quizProgress[currentPart] =
+        createEmptyProgress();
+
+
+    // Save the reset result
+
+    saveProgress();
+
+    updatePartResults();
+
+
+    // Start the selected part again
+
+    partResults.hidden = true;
+
+    partSelection.hidden = false;
+
+
+    const selectedRadio =
+        document.querySelector(
+            `input[name="selected-part"][value="${currentPart}"]`
+        );
+
+    selectedRadio.checked = true;
+
+
+    // Start a fresh attempt
+
+    startButton.click();
+
+});
+
+
+/* =========================================
+   FUNCTION 17: INITIALISE THE QUIZ
+========================================= */
+
+// Display previously saved percentages
+// when the page loads.
+
+updatePartResults();
+
+</script>
+</html>
